@@ -1,0 +1,9 @@
+# /etc/default/spamd, managed by Ansible
+
+# Options
+# See man spamd for possible options. The -d option is automatically added.
+OPTIONS="{{ (spamassassin_spamd_options + ['--max-children ' ~ spamassassin_spamd_max_children]) | join(' ') }}"
+
+# Pid file
+# Note that this setting is not used when spamd is managed by systemd
+PIDFILE="/run/spamd.pid"

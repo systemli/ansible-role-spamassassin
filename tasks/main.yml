@@ -49,6 +49,15 @@
     mode: "0644"
   notify: Restart spamd
 
+- name: Ensure spamd options are latest
+  ansible.builtin.template:
+    src: spamassassin/spamd.j2
+    dest: /etc/default/spamd
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart spamd
+
 - name: Ensure spamassassin daemon is enabled and started
   ansible.builtin.service:
     name: spamd

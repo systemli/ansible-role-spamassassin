@@ -357,6 +357,19 @@ spamassassin_packages:
   - spamc
   - spamd
 
+## file: /etc/default/spamd
+
+# Maximum number of spamd child processes, i.e. how many mails are scanned in
+# parallel. Debian ships 5. Most of the scan time is spent waiting for network
+# checks (DNSBL, URIBL, Pyzor, Razor), so more children mainly cost memory.
+spamassassin_spamd_max_children: 5
+
+# Additional spamd command line options, see `man spamd`. The -d option is
+# added automatically.
+spamassassin_spamd_options:
+  - "--create-prefs"
+  - "--helper-home-dir"
+
 # Install and configure spamass milter
 spamassassin_spamass_milter_enabled: true
 
